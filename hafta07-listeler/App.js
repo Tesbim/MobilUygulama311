@@ -1,4 +1,4 @@
 // Hangi uygulamayı görmek istiyorsan onun satırını aç, diğerini yorum yap
-import Uygulama from './uygulamalar/SiralamaTablosu';
+import Uygulama from './uygulamalar/AranabilirEnvanter';
 
 export default Uygulama;
