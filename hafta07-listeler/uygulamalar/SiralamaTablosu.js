@@ -1,0 +1,63 @@
+import { StyleSheet, View, Text, FlatList } from 'react-native';
+
+// Adım 1 — Veri ve sıralama
+const oyuncular = [
+    { id: 1, isim: 'Kuzgun', puan: 1840 },
+    { id: 2, isim: 'YıldızAvcısı', puan: 2510 },
+    { id: 3, isim: 'DumanlıDağ', puan: 990 },
+    { id: 4, isim: 'Pikselci', puan: 2230 },
+    { id: 5, isim: 'Karaşimşek', puan: 1475 },
+    { id: 6, isim: 'Bozkurt', puan: 2050 },
+    { id: 7, isim: 'Ayışığı', puan: 1320 },
+    { id: 8, isim: 'Ruzgar', puan: 760 },
+];
+
+// Kopyasını alıp büyükten küçüğe sırala (asıl dizi bozulmasın)
+const siraliOyuncular = [...oyuncular].sort((a, b) => b.puan - a.puan);
+
+// Adım 2 — Satır bileşeni
+const madalyalar = ['🥇', '🥈', '🥉'];
+
+function SkorSatiri({ sira, isim, puan }) {
+    const ilkUc = sira <= 3;
+    return (
+        <View style={[styles.satir, ilkUc && styles.ilkUcSatir]}>
+            <Text style={styles.sira}>{ilkUc ? madalyalar[sira - 1] : sira}</Text>
+            <Text style={styles.isim}>{isim}</Text>
+            <Text style={styles.puan}>{puan}</Text>
+        </View>
+    );
+}
+
+// Adım 3 — FlatList
+export default function SiralamaTablosu() {
+    return (
+        <View style={styles.ekran}>
+            <FlatList
+                data={siraliOyuncular}
+                keyExtractor={(item) => String(item.id)}
+                renderItem={({ item, index }) => (
+                    <SkorSatiri sira={index + 1} isim={item.isim} puan={item.puan} />
+                )}
+                ListHeaderComponent={<Text style={styles.baslik}>Sezon Sıralaması</Text>}
+                ItemSeparatorComponent={() => <View style={styles.ayirici} />}
+                ListFooterComponent={
+                    <Text style={styles.alt}>Toplam {siraliOyuncular.length} oyuncu</Text>
+                }
+            />
+        </View>
+    );
+}
+
+// Adım 4 — Stiller
+const styles = StyleSheet.create({
+    ekran: { flex: 1, backgroundColor: '#f4f6fb', paddingTop: 60, paddingHorizontal: 16 },
+    baslik: { fontSize: 26, fontWeight: 'bold', marginBottom: 16 },
+    satir: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'white', padding: 14, borderRadius: 10 },
+    ilkUcSatir: { backgroundColor: '#fff6d8' },
+    sira: { width: 40, fontSize: 18, fontWeight: 'bold' },
+    isim: { flex: 1, fontSize: 17 },
+    puan: { fontSize: 17, fontWeight: 'bold', color: '#2f6fed' },
+    ayirici: { height: 8 },
+    alt: { textAlign: 'center', color: 'gray', marginVertical: 16 },
+});
