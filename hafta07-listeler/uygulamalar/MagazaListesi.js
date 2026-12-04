@@ -5,6 +5,7 @@ const magaza = [
     { title: 'Silahlar', data: ['Ejder Kılıcı', 'Gölge Hançeri', 'Ateş Asası'] },
     { title: 'Zırhlar', data: ['Demir Zırh', 'Elf Pelerini'] },
     { title: 'Şişeler', data: ['Can Şişesi', 'Mana Şişesi'] },
+    { title: 'Yüzükler', data: ['Güç Yüzüğü', 'Görünmezlik Yüzüğü', 'Hız Yüzüğü'] },
 ];
 
 export default function MagazaListesi() {
