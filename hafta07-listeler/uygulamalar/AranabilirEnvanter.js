@@ -32,12 +32,20 @@ export default function AranabilirEnvanter() {
         <View style={styles.ekran}>
             <Text style={styles.baslik}>Envanter</Text>
 
-            <TextInput
-                value={arama}
-                onChangeText={setArama}
-                placeholder="Eşya ara..."
-                style={styles.arama}
-            />
+            {/* Kendin dene 2 — Arama kutusu + × temizle butonu */}
+            <View style={styles.aramaSatir}>
+                <TextInput
+                    value={arama}
+                    onChangeText={setArama}
+                    placeholder="Eşya ara..."
+                    style={[styles.arama, { flex: 1 }]}
+                />
+                {arama !== '' && (
+                    <Pressable onPress={() => setArama('')} style={styles.temizle}>
+                        <Text style={styles.temizleYazi}>×</Text>
+                    </Pressable>
+                )}
+            </View>
 
             <View style={styles.turlar}>
                 {turler.map((t) => (
@@ -63,6 +71,8 @@ export default function AranabilirEnvanter() {
                         <Text style={styles.kartAd}>{item.ad}</Text>
                         <Text style={styles.kartTur}>{item.tur}</Text>
                         <Text style={styles.kartAdet}>x{item.adet}</Text>
+                        {/* Kendin dene 1 — Adedi 1 olanlara uyarı */}
+                        {item.adet === 1 && <Text style={styles.sonAdet}>Son 1 adet!</Text>}
                     </View>
                 )}
                 ListEmptyComponent={<Text style={styles.bos}>Aradığın eşya bulunamadı.</Text>}
@@ -87,4 +97,9 @@ const styles = StyleSheet.create({
     kartTur: { color: '#9fb6d4', marginTop: 4 },
     kartAdet: { color: '#e2a400', fontSize: 18, fontWeight: 'bold', marginTop: 8, textAlign: 'right' },
     bos: { color: 'white', textAlign: 'center', marginTop: 40, fontSize: 16 },
+    // Kendin dene stilleri
+    sonAdet: { color: '#ff8a80', fontSize: 12, fontWeight: 'bold', marginTop: 4, textAlign: 'right' },
+    aramaSatir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    temizle: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#c9372c', justifyContent: 'center', alignItems: 'center' },
+    temizleYazi: { color: 'white', fontSize: 24, fontWeight: 'bold' },
 });
