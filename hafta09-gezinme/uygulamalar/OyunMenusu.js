@@ -69,7 +69,13 @@ export default function OyunMenusu() {
                 }}
             >
                 <Stack.Screen name="AnaMenu" component={AnaMenuEkrani} options={{ headerShown: false }} />
-                <Stack.Screen name="Oyna" component={OynaEkrani} />
+                {/* Kendin dene 2 — yalnızca bu ekranda başlık "Bölüm 1" ve kırmızı.
+            Ekranın kendi options'ı, screenOptions'taki ortak stili sadece burada ezer. */}
+                <Stack.Screen
+                    name="Oyna"
+                    component={OynaEkrani}
+                    options={{ title: 'Bölüm 1', headerStyle: { backgroundColor: '#c9372c' } }}
+                />
                 <Stack.Screen name="Ayarlar" component={AyarlarEkrani} />
                 {/* Kendin dene 1 — 7. haftanın sıralama tablosu ayrı ekran olarak */}
                 <Stack.Screen name="Skorlar" component={SiralamaTablosu} />
