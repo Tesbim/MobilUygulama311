@@ -15,7 +15,7 @@ React Native + Expo ile haftalık ders çalışmalarım.
 | Ek | Oyun Dashboard Paneli | `ek-oyun-dashboard` | ✅ |
 | 6 | Kullanıcı girdisi: TextInput, Pressable, olaylar | `hafta06-girdi` | ✅ |
 | 7 | Listeler: FlatList, SectionList | `hafta07-listeler` | ✅ |
-
+| 9 | Gezinme: React Navigation (Stack, Tab, params) | `hafta09-gezinme` | ✅ |
 ## Bir projeyi çalıştırma
 
 ```bash
