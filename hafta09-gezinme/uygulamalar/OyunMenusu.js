@@ -1,6 +1,7 @@
 import { StyleSheet, View, Text, Pressable } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SiralamaTablosu from '../bilesenler/SiralamaTablosu';
 
 const Stack = createNativeStackNavigator();
 
@@ -16,13 +17,14 @@ function MenuButonu({ baslik, onPress }) {
     );
 }
 
-// Adım 2 — Dört ekran
+// Adım 2 — Ekranlar
 function AnaMenuEkrani({ navigation }) {
     return (
         <View style={styles.anaMenu}>
             <Text style={styles.oyunAdi}>GÖLGE DİYARI</Text>
             <MenuButonu baslik="Oyna" onPress={() => navigation.navigate('Oyna')} />
             <MenuButonu baslik="Ayarlar" onPress={() => navigation.navigate('Ayarlar')} />
+            <MenuButonu baslik="Skorlar" onPress={() => navigation.navigate('Skorlar')} />
             <MenuButonu baslik="Hakkında" onPress={() => navigation.navigate('Hakkinda')} />
         </View>
     );
@@ -69,6 +71,8 @@ export default function OyunMenusu() {
                 <Stack.Screen name="AnaMenu" component={AnaMenuEkrani} options={{ headerShown: false }} />
                 <Stack.Screen name="Oyna" component={OynaEkrani} />
                 <Stack.Screen name="Ayarlar" component={AyarlarEkrani} />
+                {/* Kendin dene 1 — 7. haftanın sıralama tablosu ayrı ekran olarak */}
+                <Stack.Screen name="Skorlar" component={SiralamaTablosu} />
                 <Stack.Screen name="Hakkinda" component={HakkindaEkrani} options={{ title: 'Hakkında' }} />
             </Stack.Navigator>
         </NavigationContainer>
