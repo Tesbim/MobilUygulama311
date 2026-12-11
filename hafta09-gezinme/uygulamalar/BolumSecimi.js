@@ -39,10 +39,15 @@ function BolumListesiEkrani({ navigation }) {
     );
 }
 
+
 // Adım 3 — Bölüm detay ekranı
 function BolumDetayEkrani({ route, navigation }) {
     const { id } = route.params;
     const bolum = bolumler.find((b) => b.id === id);
+
+    // Kendin dene — bir sonraki bölüm (son bölümdeysek undefined olur)
+    const sonraki = bolumler.find((b) => b.id === id + 1);
+    const sonrakiGosterilsin = sonraki && !sonraki.kilitli;
 
     return (
         <View style={styles.detay}>
@@ -51,13 +56,23 @@ function BolumDetayEkrani({ route, navigation }) {
             <Text style={styles.detayBilgi}>Zorluk: {'⭐'.repeat(bolum.zorluk)}</Text>
             <Text style={styles.detayBilgi}>Düşman sayısı: {bolum.dusman}</Text>
             <Text style={styles.aciklama}>{bolum.aciklama}</Text>
+
+            {/* push: aynı ekranın yeni bir kopyasını destenin üstüne koyar */}
+            {sonrakiGosterilsin && (
+                <Pressable
+                    style={[styles.buton, { marginBottom: 10 }]}
+                    onPress={() => navigation.push('BolumDetay', { id: sonraki.id, ad: sonraki.ad })}
+                >
+                    <Text style={styles.butonYazi}>Sonraki Bölüm: {sonraki.ad} →</Text>
+                </Pressable>
+            )}
+
             <Pressable style={styles.buton} onPress={() => navigation.goBack()}>
                 <Text style={styles.butonYazi}>Bölümlere Dön</Text>
             </Pressable>
         </View>
     );
 }
-
 // Adım 4 — Stack
 export default function BolumSecimi() {
     return (
