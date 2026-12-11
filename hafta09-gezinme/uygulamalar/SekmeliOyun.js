@@ -99,15 +99,23 @@ function BasarimlarEkrani() {
     );
 }
 
-function ProfilEkrani() {
+// Kendin dene 1 — navigation prop'unu alıyor ve başka sekmeye gidiyor
+function ProfilEkrani({ navigation }) {
     const kazanilan = basarimlar.filter((b) => b.kazanildi).length;
     return (
         <View style={styles.detay}>
             <Text style={styles.detayAd}>Gölge Avcısı</Text>
             <Text style={styles.detayBilgi}>Seviye 7</Text>
             <Text style={styles.detayBilgi}>Başarımlar: {kazanilan} / {basarimlar.length}</Text>
+            <Pressable
+                style={[styles.buton, { marginTop: 16 }]}
+                onPress={() => navigation.navigate('BolumlerSekmesi')}
+            >
+                <Text style={styles.butonYazi}>Bölümlere Git</Text>
+            </Pressable>
         </View>
     );
+
 }
 
 // Adım 3 — Bölümler sekmesinin Stack'i
