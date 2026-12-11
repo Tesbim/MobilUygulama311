@@ -82,7 +82,8 @@ const basarimlar = [
     { id: 3, ad: 'Buz Kıran', aciklama: 'Buz Kalesi\'ni bitir', kazanildi: false },
     { id: 4, ad: 'Ejder Avcısı', aciklama: 'Son savaşı kazan', kazanildi: false },
 ];
-
+// Kendin dene 2 — kazanılmamış başarım sayısı (rozet için)
+const kazanilmayanSayisi = basarimlar.filter((b) => !b.kazanildi).length;
 function BasarimlarEkrani() {
     return (
         <FlatList
@@ -151,6 +152,7 @@ export default function SekmeliOyun() {
                     component={BasarimlarEkrani}
                     options={{
                         title: 'Başarımlar',
+                        tabBarBadge: kazanilmayanSayisi,
                         tabBarIcon: ({ color, size }) => <Ionicons name="trophy" size={size} color={color} />,
                     }}
                 />
