@@ -25,7 +25,13 @@ function AyarlarEkrani({ navigation }) {
 export default function IlkStack() {
     return (
         <NavigationContainer>
-            <Stack.Navigator>
+            {/* Başlığı stillendirmek — tüm ekranlara ortak stil */}
+            <Stack.Navigator
+                screenOptions={{
+                    headerStyle: { backgroundColor: '#14213d' },
+                    headerTintColor: 'white',
+                }}
+            >
                 <Stack.Screen name="AnaMenu" component={AnaMenuEkrani} options={{ title: 'Ana Menü' }} />
                 <Stack.Screen name="Ayarlar" component={AyarlarEkrani} />
             </Stack.Navigator>
