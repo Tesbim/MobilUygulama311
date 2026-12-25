@@ -18,6 +18,7 @@ React Native + Expo ile haftalık ders çalışmalarım.
 | 9 | Gezinme: React Navigation (Stack, Tab, params) | `hafta09-gezinme` | ✅ |
 | 10 | useEffect, yaşam döngüsü ve Context API | `hafta10-useeffect-context` | ✅ |
 | 11 | API'den veri çekme: fetch, async/await, yükleniyor ve hata durumları | `hafta11-fetch` | ✅ |
+| 12 | Cihaz özellikleri: ivmeölçer, kamera, konum | `hafta12-cihaz` | ✅ |
 
 ## Bir projeyi çalıştırma
 
