@@ -3,16 +3,23 @@ import { View, Text, Pressable, ActivityIndicator, StyleSheet } from 'react-nati
 import { Colors } from '@/constants/Colors';
 import { regions, type Region } from '@/data/regions';
 
+const TRAVEL_TIME = 3;
+
 export default function RegionSelect() {
   const [selectedId, setSelectedId] = useState(1);
   const [region, setRegion] = useState<Region | null>(null);
   const [loading, setLoading] = useState(true);
+  // null: yolculuk yok, 3-2-1: yolda, 0: varıldı
+  const [travelLeft, setTravelLeft] = useState<number | null>(null);
+
+  const travelling = travelLeft !== null && travelLeft > 0;
 
   const selectRegion = (id: number) => {
     if (id === selectedId) return;
     setSelectedId(id);
     setRegion(null);
     setLoading(true);
+    setTravelLeft(null); // başka bölge seçilince yolculuk iptal
   };
 
   useEffect(() => {
@@ -31,6 +38,15 @@ export default function RegionSelect() {
       console.log('Yükleme iptal edildi:', selectedId);
     };
   }, [selectedId]);
+
+  // Kendin dene 1: yolculuk geri sayımı (Tur Sayacı'ndaki yöntem)
+  useEffect(() => {
+    if (!travelling) return;
+    const id = setInterval(() => {
+      setTravelLeft((t) => (t === null ? null : t - 1));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [travelling]);
 
   return (
     <View style={styles.container}>
@@ -58,10 +74,28 @@ export default function RegionSelect() {
         )}
         {region && (
           <View>
-            <Text style={styles.name}>{region.name}</Text>
+            <Text style={styles.name}>
+              {region.name}
+              {/* Kendin dene 2: 10'dan fazla düşman varsa uyar */}
+              {region.enemies > 10 && <Text style={styles.danger}> Tehlikeli</Text>}
+            </Text>
             <Text style={styles.info}>Hava: {region.weather}</Text>
             <Text style={styles.info}>Düşman sayısı: {region.enemies}</Text>
             <Text style={styles.description}>{region.description}</Text>
+
+            {travelLeft === 0 ? (
+              <Text style={styles.arrived}>Bölgeye vardın!</Text>
+            ) : (
+              <Pressable
+                style={[styles.button, travelling && styles.buttonDisabled]}
+                onPress={() => setTravelLeft(TRAVEL_TIME)}
+                disabled={travelling}
+              >
+                <Text style={styles.buttonText}>
+                  {travelling ? `Yolculuk... ${travelLeft}` : 'Bu bölgeye git'}
+                </Text>
+              </Pressable>
+            )}
           </View>
         )}
       </View>
@@ -82,4 +116,9 @@ const styles = StyleSheet.create({
   name: { fontSize: 26, fontWeight: 'bold', marginBottom: 12 },
   info: { fontSize: 17, marginBottom: 6 },
   description: { fontSize: 16, fontStyle: 'italic', color: Colors.mutedDark, marginTop: 12 },
+  danger: { fontSize: 16, color: Colors.danger },
+  button: { backgroundColor: Colors.navy, padding: 14, borderRadius: 10, marginTop: 20 },
+  buttonDisabled: { opacity: 0.6 },
+  buttonText: { color: Colors.gold, fontSize: 16, fontWeight: 'bold', textAlign: 'center' },
+  arrived: { color: Colors.success, fontSize: 18, fontWeight: 'bold', textAlign: 'center', marginTop: 20 },
 });
