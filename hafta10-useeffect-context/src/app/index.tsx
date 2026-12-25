@@ -1,2 +1,2 @@
 // Hangi uygulamayı görmek istiyorsan yolunu değiştir
-export { default } from '@/uygulamalar/EffectDemo';
+export { default } from '@/uygulamalar/ArenaGiris';
