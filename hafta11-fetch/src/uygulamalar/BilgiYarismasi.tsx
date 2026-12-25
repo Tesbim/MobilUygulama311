@@ -1,8 +1,18 @@
 import { useEffect, useState } from 'react';
-import { View, Text, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, Pressable, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
 import { Colors } from '@/constants/Colors';
+import KategoriSec, { type Category } from '@/components/KategoriSec';
 
 const API = 'https://opentdb.com/api.php?amount=5&type=multiple&encode=url3986';
+
+// API'nin beklediği değer ve ekranda görünen ad
+const DIFFICULTIES = [
+  { value: 'easy', label: 'Kolay' },
+  { value: 'medium', label: 'Orta' },
+  { value: 'hard', label: 'Zor' },
+] as const;
+
+type Difficulty = (typeof DIFFICULTIES)[number]['value'];
 
 // API'nin gönderdiği biçim
 type ApiQuestion = {
@@ -42,6 +52,44 @@ function toQuestion(q: ApiQuestion): Question {
 }
 
 export default function Trivia() {
+  const [category, setCategory] = useState<Category | null>(null);
+  const [difficulty, setDifficulty] = useState<Difficulty>('easy');
+
+  if (!category) return <KategoriSec onSelect={setCategory} />;
+
+  return (
+    <View style={styles.screen}>
+      <Pressable style={styles.back} onPress={() => setCategory(null)}>
+        <Text style={styles.backText}>← Kategori değiştir</Text>
+      </Pressable>
+
+      <View style={styles.options}>
+        {DIFFICULTIES.map((d) => {
+          const active = d.value === difficulty;
+          return (
+            <Pressable
+              key={d.value}
+              style={[styles.option, active && styles.optionActive]}
+              onPress={() => setDifficulty(d.value)}
+            >
+              <Text style={[styles.optionText, active && styles.optionTextActive]}>{d.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {/* key değişince oyun baştan kurulur: yeni zorluk, yeni sorular, skor 0 */}
+      <Quiz key={difficulty} categoryId={category.id} difficulty={difficulty} />
+    </View>
+  );
+}
+
+type QuizProps = {
+  categoryId: number;
+  difficulty: Difficulty;
+};
+
+function Quiz({ categoryId, difficulty }: QuizProps) {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -55,7 +103,7 @@ export default function Trivia() {
 
     async function loadQuestions() {
       try {
-        const response = await fetch(API);
+        const response = await fetch(`${API}&category=${categoryId}&difficulty=${difficulty}`);
         if (response.status === 429) {
           throw new Error('Çok sık istek gönderildi. 5 saniye bekleyip tekrar dene.');
         }
@@ -64,6 +112,10 @@ export default function Trivia() {
         // API kendi sonucunu da bildirir: 0 başarılı, 5 çok sık istek
         if (data.response_code === 5) {
           throw new Error('Çok sık istek gönderildi. 5 saniye bekleyip tekrar dene.');
+        }
+        // 1: bu kategoride ve zorlukta yeterli soru yok
+        if (data.response_code === 1) {
+          throw new Error('Bu kategoride bu zorlukta yeterli soru yok. Başka bir seçim yap.');
         }
         if (data.response_code !== 0) throw new Error('Soru bulunamadı.');
         if (!ignore) setQuestions(data.results.map(toQuestion));
@@ -78,7 +130,7 @@ export default function Trivia() {
     return () => {
       ignore = true;
     };
-  }, [round]);
+  }, [round, categoryId, difficulty]);
 
   // round artınca effect yeniden çalışır ve yeni sorular gelir
   const newGame = () => {
@@ -141,7 +193,7 @@ export default function Trivia() {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
       <Text style={styles.progress}>
         Soru {current + 1} / {questions.length} · Skor: {score}
       </Text>
@@ -167,12 +219,21 @@ export default function Trivia() {
           <Text style={styles.buttonText}>{isLast ? 'Sonucu Gör' : 'Sonraki Soru'}</Text>
         </Pressable>
       )}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.navy, padding: 24 },
+  screen: { flex: 1, backgroundColor: Colors.navy },
+  back: { paddingHorizontal: 24, paddingTop: 16 },
+  backText: { color: Colors.gold, fontSize: 16 },
+  options: { flexDirection: 'row', gap: 8, paddingHorizontal: 24, paddingTop: 12 },
+  option: { flex: 1, backgroundColor: Colors.navyLight, padding: 10, borderRadius: 10 },
+  optionActive: { backgroundColor: Colors.gold },
+  optionText: { color: Colors.white, textAlign: 'center', fontWeight: 'bold' },
+  optionTextActive: { color: Colors.navy },
+  scroll: { flex: 1 },
+  container: { padding: 24 },
   center: {
     flex: 1,
     backgroundColor: Colors.navy,
