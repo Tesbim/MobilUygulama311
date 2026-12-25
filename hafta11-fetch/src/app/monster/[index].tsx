@@ -6,6 +6,13 @@ import type { MonsterDetail } from '@/types/monster';
 
 const API = 'https://www.dnd5eapi.co/api/2014/monsters';
 
+// 5'ten küçük yeşil, 5-10 altın, 10'dan büyük kırmızı
+function ratingColor(rating: number) {
+  if (rating < 5) return Colors.success;
+  if (rating <= 10) return Colors.gold;
+  return Colors.danger;
+}
+
 export default function MonsterDetailScreen() {
   const { index } = useLocalSearchParams<{ index: string }>();
   const [monster, setMonster] = useState<MonsterDetail | null>(null);
@@ -58,9 +65,20 @@ export default function MonsterDetailScreen() {
               <Text style={styles.statValue}>{monster.armor_class[0]?.value ?? '-'}</Text>
               <Text style={styles.statLabel}>Zırh</Text>
             </View>
-            <View style={styles.stat}>
-              <Text style={styles.statValue}>{monster.challenge_rating}</Text>
+            <View style={[styles.stat, { backgroundColor: ratingColor(monster.challenge_rating) }]}>
+              <Text style={[styles.statValue, styles.ratingValue]}>{monster.challenge_rating}</Text>
               <Text style={styles.statLabel}>Zorluk</Text>
+            </View>
+          </View>
+
+          <View style={styles.stats}>
+            <View style={styles.stat}>
+              <Text style={styles.statValue}>{monster.strength}</Text>
+              <Text style={styles.statLabel}>Güç</Text>
+            </View>
+            <View style={styles.stat}>
+              <Text style={styles.statValue}>{monster.dexterity}</Text>
+              <Text style={styles.statLabel}>Çeviklik</Text>
             </View>
           </View>
 
@@ -89,6 +107,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   statValue: { color: Colors.gold, fontSize: 24, fontWeight: 'bold' },
+  ratingValue: { color: Colors.white },
   statLabel: { color: Colors.white, marginTop: 4 },
   info: { fontSize: 16, marginBottom: 6 },
 });

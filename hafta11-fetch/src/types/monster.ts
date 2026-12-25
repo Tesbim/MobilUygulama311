@@ -20,5 +20,7 @@ export type MonsterDetail = {
   hit_points: number;
   challenge_rating: number;
   xp: number;
+  strength: number;
+  dexterity: number;
   speed: { walk?: string; fly?: string; swim?: string };
 };
