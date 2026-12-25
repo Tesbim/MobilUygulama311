@@ -1,2 +1,2 @@
 // Hangi uygulamayı görmek istiyorsan yolunu değiştir
-export { default } from '@/uygulamalar/CanavarListesi';
+export { default } from '@/uygulamalar/BilgiYarismasi';

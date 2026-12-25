@@ -9,7 +9,8 @@ export default function RootLayout() {
         headerTintColor: Colors.gold,
       }}
     >
-      <Stack.Screen name="index" options={{ title: 'Canavar Ansiklopedisi' }} />
+      {/* index.tsx'te açtığın uygulamaya göre başlığı değiştir */}
+      <Stack.Screen name="index" options={{ title: 'Bilgi Yarışması' }} />
     </Stack>
   );
 }
