@@ -4,11 +4,12 @@ import { Colors } from '@/constants/Colors';
 
 // Hiç props almaz; her şeyi context'ten okur
 export default function GoldBar() {
-  const { gold, inventory } = usePlayer();
+  const { gold, inventory, level } = usePlayer();
 
   return (
     <View style={styles.bar}>
       <Text style={styles.gold}>Altın: {gold}</Text>
+      <Text style={styles.count}>Seviye {level}</Text>
       <Text style={styles.count}>Çantada {inventory.length} eşya</Text>
     </View>
   );
