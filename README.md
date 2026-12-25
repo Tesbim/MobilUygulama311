@@ -16,6 +16,8 @@ React Native + Expo ile haftalık ders çalışmalarım.
 | 6 | Kullanıcı girdisi: TextInput, Pressable, olaylar | `hafta06-girdi` | ✅ |
 | 7 | Listeler: FlatList, SectionList | `hafta07-listeler` | ✅ |
 | 9 | Gezinme: React Navigation (Stack, Tab, params) | `hafta09-gezinme` | ✅ |
+| 10 | useEffect, yaşam döngüsü ve Context API | `hafta10-useeffect-context` | ✅ |
+
 ## Bir projeyi çalıştırma
 
 ```bash
