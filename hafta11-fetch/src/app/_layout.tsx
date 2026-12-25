@@ -10,7 +10,7 @@ export default function RootLayout() {
       }}
     >
       {/* index.tsx'te açtığın uygulamaya göre başlığı değiştir */}
-      <Stack.Screen name="index" options={{ title: 'Bilgi Yarışması' }} />
+      <Stack.Screen name="index" options={{ title: 'Yüksek mi, Alçak mı?' }} />
     </Stack>
   );
 }

@@ -1,2 +1,2 @@
 // Hangi uygulamayı görmek istiyorsan yolunu değiştir
-export { default } from '@/uygulamalar/BilgiYarismasi';
+export { default } from '@/uygulamalar/YuksekAlcak';
