@@ -38,12 +38,24 @@ const valueNames: Record<string, string> = {
   JACK: 'Vale',
 };
 
+// 21 oyunu: As = 1, Vale/Kız/Papaz = 10, diğerleri sayı değeri
+function cardPoints(card: Card) {
+  if (card.value === 'ACE') return 1;
+  if (['KING', 'QUEEN', 'JACK'].includes(card.value)) return 10;
+  return Number(card.value);
+}
+
 export default function DrawCard() {
   const [deckId, setDeckId] = useState<string | null>(null);
-  const [card, setCard] = useState<Card | null>(null);
+  const [hand, setHand] = useState<Card[]>([]);
   const [remaining, setRemaining] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Puan ayrı bir state değil, eldeki kartlardan hesaplanıyor
+  const total = hand.reduce((sum, c) => sum + cardPoints(c), 0);
+  const lost = total > 21;
+  const drawDisabled = loading || !deckId || remaining === 0 || lost;
 
   // Ekran açılınca: karıştırılmış yeni bir deste oluştur
   useEffect(() => {
@@ -74,13 +86,15 @@ export default function DrawCard() {
   // Butona basılınca: kullanıcının eylemi olduğu için useEffect'e değil buraya yazılır
   const drawCard = async () => {
     if (!deckId) return;
+    // Oyun iki kartla başlar, sonra birer birer çekilir
+    const count = hand.length === 0 ? 2 : 1;
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`${API}/${deckId}/draw/?count=1`);
+      const response = await fetch(`${API}/${deckId}/draw/?count=${count}`);
       if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
       const data: DrawResponse = await response.json();
-      setCard(data.cards[0]);
+      setHand((h) => [...h, ...data.cards]);
       setRemaining(data.remaining);
     } catch {
       setError('Kart çekilemedi. Tekrar dene.');
@@ -97,7 +111,7 @@ export default function DrawCard() {
       const response = await fetch(`${API}/${deckId}/shuffle/`);
       if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
       const data: DeckResponse = await response.json();
-      setCard(null);
+      setHand([]);
       setRemaining(data.remaining);
     } catch {
       setError('Deste karıştırılamadı. Tekrar dene.');
@@ -106,8 +120,9 @@ export default function DrawCard() {
     }
   };
 
-  const cardName = card
-    ? `${suitNames[card.suit]} ${valueNames[card.value] ?? card.value}`
+  const lastCard = hand[hand.length - 1];
+  const cardName = lastCard
+    ? `Son kart: ${suitNames[lastCard.suit]} ${valueNames[lastCard.value] ?? lastCard.value}`
     : 'Henüz kart çekmedin';
 
   return (
@@ -115,21 +130,25 @@ export default function DrawCard() {
       <Text style={styles.remaining}>Destede kalan: {remaining}</Text>
 
       <View style={styles.table}>
-        {card ? (
-          <Image source={{ uri: card.image }} style={styles.cardImage} />
-        ) : (
-          <View style={styles.cardBack} />
-        )}
+        <View style={styles.hand}>
+          {hand.length > 0 ? (
+            hand.map((c) => <Image key={c.code} source={{ uri: c.image }} style={styles.cardImage} />)
+          ) : (
+            <View style={styles.cardBack} />
+          )}
+        </View>
         <Text style={styles.cardName}>{cardName}</Text>
+        <Text style={styles.total}>Toplam: {total}</Text>
+        {lost && <Text style={styles.lost}>Kaybettin!</Text>}
       </View>
 
       {loading && <ActivityIndicator color={Colors.gold} />}
       {error && <Text style={styles.error}>{error}</Text>}
 
       <Pressable
-        style={[styles.button, (loading || !deckId || remaining === 0) && styles.disabled]}
+        style={[styles.button, drawDisabled && styles.disabled]}
         onPress={drawCard}
-        disabled={loading || !deckId || remaining === 0}
+        disabled={drawDisabled}
       >
         <Text style={styles.buttonText}>{remaining === 0 && deckId ? 'Deste bitti' : 'Kart Çek'}</Text>
       </Pressable>
@@ -139,7 +158,7 @@ export default function DrawCard() {
         onPress={shuffleDeck}
         disabled={loading || !deckId}
       >
-        <Text style={styles.buttonText}>Desteyi Karıştır</Text>
+        <Text style={styles.buttonText}>Desteyi Karıştır (Yeni Oyun)</Text>
       </Pressable>
     </View>
   );
@@ -149,16 +168,19 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.navy, justifyContent: 'center', padding: 32 },
   remaining: { color: Colors.white, fontSize: 18, textAlign: 'center' },
   table: { alignItems: 'center', marginVertical: 24 },
-  cardImage: { width: 160, height: 222 },
+  hand: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  cardImage: { width: 90, height: 125 },
   cardBack: {
-    width: 160,
-    height: 222,
+    width: 90,
+    height: 125,
     borderRadius: 10,
     backgroundColor: Colors.navyLight,
     borderWidth: 2,
     borderColor: Colors.gold,
   },
   cardName: { color: Colors.gold, fontSize: 22, fontWeight: 'bold', marginTop: 12 },
+  total: { color: Colors.white, fontSize: 20, marginTop: 8 },
+  lost: { color: Colors.danger, fontSize: 28, fontWeight: 'bold', marginTop: 8 },
   error: { color: Colors.danger, textAlign: 'center', marginVertical: 8 },
   button: { backgroundColor: Colors.gold, padding: 16, borderRadius: 12, marginTop: 12 },
   secondary: { backgroundColor: Colors.navyLight },
