@@ -1,5 +1,6 @@
-import { Stack } from "expo-router";
+import { Stack } from 'expo-router';
 
 export default function RootLayout() {
-  return <Stack />;
+  // Oyunlar tüm ekranı kullansın diye başlık gizli
+  return <Stack screenOptions={{ headerShown: false }} />;
 }

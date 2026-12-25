@@ -1,2 +1,2 @@
 // Hangi uygulamayı görmek istiyorsan yolunu değiştir
-export { default } from '@/uygulamalar/IvmeOlcer';
+export { default } from '@/uygulamalar/EgVeTopla';
